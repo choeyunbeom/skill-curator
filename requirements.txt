@@ -1,0 +1,15 @@
+# Curation pipeline (dedup / health / lifecycle / regret) and the deterministic
+# `--curate-only` demo need only these.
+pandas>=2.0
+numpy>=1.24
+
+# Tests
+pytest>=7.0
+
+# Optional
+PyYAML>=6.0        # nicer config parsing; a stdlib fallback parser is built in
+matplotlib>=3.7    # make_figures.py only
+
+# NOT installable from PyPI: the benchmark evaluation arm reuses the skill-generating
+# agent's own LLM session layer (`llmcore`) so that corpus generation and evaluation
+# cannot end up on different models. Run that arm under the generator's venv — see README.

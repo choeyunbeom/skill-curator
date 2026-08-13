@@ -1,0 +1,34 @@
+{
+  "insurance": {
+    "age": "Age",
+    "charges": "charges_usd"
+  },
+  "products": {
+    "Price": "unit_price",
+    "Stock": "stock_qty",
+    "Brand": "brand_name"
+  },
+  "outputs": [
+    {
+      "src": "InfiAgent/examples/DA-Agent/data/da-dev-tables/insurance.csv",
+      "dst": "harness/skill_library/drift_data/insurance_drift.csv",
+      "renamed": {
+        "age": "Age",
+        "charges": "charges_usd"
+      },
+      "not_found": [],
+      "rows": 1338
+    },
+    {
+      "src": "data/products-100.csv",
+      "dst": "harness/skill_library/drift_data/products-100_drift.csv",
+      "renamed": {
+        "Price": "unit_price",
+        "Stock": "stock_qty",
+        "Brand": "brand_name"
+      },
+      "not_found": [],
+      "rows": 100
+    }
+  ]
+}

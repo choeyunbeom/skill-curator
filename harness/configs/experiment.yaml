@@ -1,0 +1,29 @@
+# Experiment config — pinned versions + fixed seeds (reproducibility)
+seeds: [0, 1, 2]          # >=3 seeds per condition for confidence intervals
+retrieval_k: 5            # precision@k
+
+lifecycle:
+  stale_unused_days: 14.0
+  deprecate_failure_rate: 0.5
+  archive_deprecated_days: 7.0
+
+dedup:
+  # Behavioural fingerprint bucketing — NO embedding pre-filter.
+  float_round_decimals: 6   # float rounding when normalising probe output
+
+paths:
+  raw_library: skill_library/raw
+  curated_library: skill_library/curated
+  archived_library: skill_library/archived
+  # DABench (InfiAgent) assets. Relative to this harness directory; override with
+  # $DABENCH_DIR. Clone InfiAgent next to harness/ — see the repository README.
+  dabench_dir: ../InfiAgent/examples/DA-Agent
+  logs: logs
+
+llm:
+  # Pinned model — MUST match GA corpus generation (proposal: never mix models between
+  # corpus and evaluator). GA routes this via mykey.py `native_oai_config`.
+  model: gemini-2.5-flash-lite
+  ga_config_name: native_oai_config   # llmcore config that routes to gemini-2.5-flash-lite
+  temperature: 0.0                     # near-determinism (OpenAI-compat endpoint ignores seed)
+  # API key lives in GA's mykey.py (native_oai_config); never hard-coded here.

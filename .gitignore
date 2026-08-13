@@ -1,0 +1,31 @@
+# caches / build
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# environments
+.venv/
+venv/
+env/
+
+# external clones (see README — provide these yourself, or point $DABENCH_DIR / $GA_DIR at them)
+InfiAgent/
+GenericAgent/
+
+# experiment inputs you supply (never redistributed here — see DATA_LICENSES.md)
+data/
+*.csv
+!harness/logs/*.csv
+
+# large raw run output; the JSON logs are the artifact of record
+*.stdout
+
+# scratch
+harness/sandbox/*
+!harness/sandbox/.gitkeep
+
+# macOS
+.DS_Store

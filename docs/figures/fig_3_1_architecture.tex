@@ -1,0 +1,75 @@
+% Fig 3.1 — Flat-harness curation architecture.
+% Standalone: compile with  pdflatex fig_3_1_architecture.tex  (or xelatex).
+% In the dissertation, either \includegraphics{fig_3_1_architecture.pdf}
+% or \input this file inside a figure environment (drop \documentclass..\begin{document}).
+%
+% Spec (CLAUDE.md): GA (generator, black box) -> raw library ->
+%   [dedup -> health -> lifecycle -> regret replay] -> curated ->
+%   evaluator (ON vs OFF) -> metrics.  Flat-harness boundary = dashed box around GA.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.6mm]},
+    node distance=8mm,
+    box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm,
+                inner sep=4pt, fill=white},
+    stage/.style={box, fill=blue!8, draw=blue!55},
+    ga/.style={box, fill=black!6, draw=black!55, minimum width=22mm},
+    lib/.style={box, fill=orange!12, draw=orange!60},
+    eval/.style={box, fill=green!10, draw=green!45!black},
+    flow/.style={->, thick, draw=black!70},
+]
+
+% --- generator (black box) ---
+\node[ga] (ga) {GA generator\\\footnotesize(black box)};
+
+% --- raw library ---
+\node[lib, right=12mm of ga] (raw) {Raw skill\\library $|8|$};
+
+% --- curation pipeline (4 stages, left to right) ---
+\node[stage, right=10mm of raw] (dedup)  {Behavioural\\dedup (E2)};
+\node[stage, right=6mm of dedup] (health) {Health\\monitor (E3)};
+\node[stage, right=6mm of health] (life)  {Lifecycle\\manager};
+\node[stage, right=6mm of life] (regret)  {Regret\\replay (E4)};
+
+% --- curated library ---
+\node[lib, below=12mm of health] (curated) {Curated\\library $|3|$};
+
+% --- evaluator + metrics ---
+\node[eval, left=14mm of curated] (evalr) {Evaluator\\ON vs OFF};
+\node[box, left=8mm of evalr, fill=green!5] (metrics)
+     {Metrics\\\footnotesize success $\cdot$ hit@k\\\footnotesize tokens $\cdot$ regret};
+
+% --- flows ---
+\draw[flow] (ga) -- (raw);
+\draw[flow] (raw) -- (dedup);
+\draw[flow] (dedup) -- (health);
+\draw[flow] (health) -- (life);
+\draw[flow] (life) -- (regret);
+% pipeline down to curated
+\draw[flow] (regret.south) |- (curated.east);
+% raw library also feeds evaluator's OFF arm (append-only baseline)
+\draw[flow, dashed, draw=black!45] (raw.south) |- (evalr.north)
+      node[pos=0.72, above, black!55, font=\footnotesize] {OFF (raw $|8|$)};
+\draw[flow] (curated) -- (evalr) node[midway, above, font=\footnotesize] {ON};
+\draw[flow] (evalr) -- (metrics);
+
+% --- flat-harness boundary: dashed box around GA (generator is external) ---
+\begin{scope}[on background layer]
+  \node[draw=black!55, dashed, rounded corners=3pt, inner sep=7mm,
+        fit=(ga), label={[black!55,font=\footnotesize]above:flat-harness boundary}]
+       (boundary) {};
+\end{scope}
+
+% --- curation-pipeline group label ---
+\begin{scope}[on background layer]
+  \node[draw=blue!35, dashed, rounded corners=3pt, inner sep=4mm,
+        fit=(dedup)(regret),
+        label={[blue!55,font=\footnotesize]above:curation pipeline}] {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
